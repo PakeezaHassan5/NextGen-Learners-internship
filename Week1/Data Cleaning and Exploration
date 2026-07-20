@@ -1,0 +1,502 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "0a9cd285",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  },
+  {
+   "cell_type": "markdown",
+   "id": "28a716ac",
+   "metadata": {},
+   "source": [
+    "# Week 1 - Data Cleaning & Exploration\n",
+    "\n",
+    "Name: Pakeeza Hassan\n",
+    "\n",
+    "Internship:Data Science Internship\n",
+    "\n",
+    "Task:Applicant Dataset Cleaning using Pandas"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "5e6f10c8",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import pandas as pd\n",
+    "import numpy as np"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "id": "0253740b",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from faker import Faker\n",
+    "import random\n",
+    "\n",
+    "fake = Faker()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 5,
+   "id": "3d1f8218",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "domains = [\n",
+    "    \"Web Development\",\n",
+    "    \"AI\",\n",
+    "    \"Graphic Design\",\n",
+    "    \"Data Science\",\n",
+    "    \"Cyber Security\"\n",
+    "]\n",
+    "\n",
+    "status = [\n",
+    "    \"Selected\",\n",
+    "    \"Rejected\",\n",
+    "    \"Under Review\"\n",
+    "]\n",
+    "\n",
+    "rows=[]\n",
+    "\n",
+    "for i in range(100):\n",
+    "    rows.append({\n",
+    "        \"Applicant Name\":fake.name(),\n",
+    "        \"Email\":fake.email(),\n",
+    "        \"Phone\":fake.phone_number(),\n",
+    "        \"Domain Applied\":random.choice(domains),\n",
+    "        \"University\":fake.company(),\n",
+    "        \"Application Date\":fake.date_between(\"-120d\",\"today\"),\n",
+    "        \"Status\":random.choice(status)\n",
+    "    })\n",
+    "\n",
+    "df=pd.DataFrame(rows)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 6,
+   "id": "f5dd9066",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df.loc[5,\"Email\"]=None\n",
+    "df.loc[8,\"University\"]=None\n",
+    "df.loc[10,\"Status\"]=None\n",
+    "df.loc[15,\"Applicant Name\"]=None\n",
+    "\n",
+    "df.loc[20,\"Domain Applied\"]=\"web dev\"\n",
+    "df.loc[21,\"Domain Applied\"]=\"WEB DEV\"\n",
+    "df.loc[22,\"Domain Applied\"]=\"web development\"\n",
+    "\n",
+    "df.loc[30,\"Application Date\"]=\"12/05/2026\"\n",
+    "df.loc[31,\"Application Date\"]=\"2026/06/01\"\n",
+    "\n",
+    "df=df._append(df.iloc[4],ignore_index=True)\n",
+    "df=df._append(df.iloc[9],ignore_index=True)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "id": "e0dfb0c5",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df.to_csv(\"applicants.csv\",index=False)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 8,
+   "id": "4d80eee1",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df=pd.read_csv(\"applicants.csv\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 9,
+   "id": "0db36a65",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "<class 'pandas.core.frame.DataFrame'>\n",
+      "RangeIndex: 102 entries, 0 to 101\n",
+      "Data columns (total 7 columns):\n",
+      " #   Column            Non-Null Count  Dtype \n",
+      "---  ------            --------------  ----- \n",
+      " 0   Applicant Name    101 non-null    object\n",
+      " 1   Email             101 non-null    object\n",
+      " 2   Phone             102 non-null    object\n",
+      " 3   Domain Applied    102 non-null    object\n",
+      " 4   University        101 non-null    object\n",
+      " 5   Application Date  102 non-null    object\n",
+      " 6   Status            101 non-null    object\n",
+      "dtypes: object(7)\n",
+      "memory usage: 5.7+ KB\n"
+     ]
+    },
+    {
+     "data": {
+      "text/plain": [
+       "np.int64(2)"
+      ]
+     },
+     "execution_count": 9,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "df.shape\n",
+    "df.head()\n",
+    "df.info()\n",
+    "df.describe(include=\"all\")\n",
+    "df.isnull().sum()\n",
+    "df.duplicated().sum()\n"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "11f01f9b",
+   "metadata": {},
+   "source": [
+    "handling missing values now"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 10,
+   "id": "b75ad5d0",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df=df.dropna(subset=[\"Applicant Name\"])"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 11,
+   "id": "c90d2ef8",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df[\"Email\"]=df[\"Email\"].fillna(\"not_provided@example.com\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 12,
+   "id": "210ed0a5",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df[\"University\"]=df[\"University\"].fillna(\"Not Specified\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 13,
+   "id": "5ed83b2e",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df[\"Status\"]=df[\"Status\"].fillna(\"Under Review\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "e8558f04",
+   "metadata": {},
+   "source": [
+    "applicant name is critical so i remove it university was not so i make it not specified"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 14,
+   "id": "96ea51d5",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "np.int64(2)"
+      ]
+     },
+     "execution_count": 14,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "df.duplicated().sum()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 15,
+   "id": "ec579972",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df=df.drop_duplicates()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 16,
+   "id": "f186392b",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df=df.drop_duplicates(subset=[\"Email\"])"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "e5ad4171",
+   "metadata": {},
+   "source": [
+    "for spaces remove"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 17,
+   "id": "a43df2c3",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df[\"Applicant Name\"]=df[\"Applicant Name\"].str.strip()\n",
+    "\n",
+    "df[\"Domain Applied\"]=df[\"Domain Applied\"].str.strip()\n",
+    "\n",
+    "df[\"Status\"]=df[\"Status\"].str.strip()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "0405ff08",
+   "metadata": {},
+   "source": [
+    "for lower case"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 18,
+   "id": "3a362ebf",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df[\"Domain Applied\"]=df[\"Domain Applied\"].str.lower()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 19,
+   "id": "4f1659ee",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "mapping={\n",
+    "\"web dev\":\"Web Development\",\n",
+    "\"web development\":\"Web Development\",\n",
+    "\"WEB DEV\":\"Web Development\",\n",
+    "\"ai\":\"AI\",\n",
+    "\"graphic design\":\"Graphic Design\",\n",
+    "\"data science\":\"Data Science\",\n",
+    "\"cyber security\":\"Cyber Security\"\n",
+    "}"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 20,
+   "id": "caebc247",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df[\"Domain Applied\"]=df[\"Domain Applied\"].replace(mapping)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 21,
+   "id": "df245b05",
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "array(['Web Development', 'Graphic Design', 'Data Science',\n",
+       "       'Cyber Security', 'AI'], dtype=object)"
+      ]
+     },
+     "execution_count": 21,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "df[\"Domain Applied\"].unique()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 22,
+   "id": "4137bf19",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df[\"Status\"]=df[\"Status\"].str.title()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 23,
+   "id": "a9b51890",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df[\"Application Date\"]=pd.to_datetime(\n",
+    "    df[\"Application Date\"],\n",
+    "    errors=\"coerce\"\n",
+    ")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 24,
+   "id": "7c554d28",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df[\"Phone\"]=(\n",
+    "    df[\"Phone\"]\n",
+    "    .astype(str)\n",
+    "    .str.replace(\"-\",\"\",regex=False)\n",
+    "    .str.replace(\" \",\"\",regex=False)\n",
+    ")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 25,
+   "id": "8af04543",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "<class 'pandas.core.frame.DataFrame'>\n",
+      "Index: 99 entries, 0 to 99\n",
+      "Data columns (total 7 columns):\n",
+      " #   Column            Non-Null Count  Dtype         \n",
+      "---  ------            --------------  -----         \n",
+      " 0   Applicant Name    99 non-null     object        \n",
+      " 1   Email             99 non-null     object        \n",
+      " 2   Phone             99 non-null     object        \n",
+      " 3   Domain Applied    99 non-null     object        \n",
+      " 4   University        99 non-null     object        \n",
+      " 5   Application Date  97 non-null     datetime64[ns]\n",
+      " 6   Status            99 non-null     object        \n",
+      "dtypes: datetime64[ns](1), object(6)\n",
+      "memory usage: 6.2+ KB\n"
+     ]
+    }
+   ],
+   "source": [
+    "df.info()"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "2cc35ab8",
+   "metadata": {},
+   "source": [
+    "# Data Quality Summary\n",
+    "\n",
+    "Initial Dataset\n",
+    "\n",
+    "102 rows\n",
+    "7 columns\n",
+    "\n",
+    "Problems Found\n",
+    "\n",
+    "- Missing values\n",
+    "- Duplicate rows\n",
+    "- Inconsistent Domain names\n",
+    "- Wrong date datatype\n",
+    "- Phone formatting issues\n",
+    "\n",
+    "Cleaning Performed\n",
+    "\n",
+    "- Removed rows with missing Applicant Name\n",
+    "- Filled missing Email\n",
+    "- Filled University with Not Specified\n",
+    "- Filled Status with Under Review\n",
+    "- Removed duplicate records\n",
+    "- Standardized Domain names\n",
+    "- Converted dates into datetime\n",
+    "- Standardized phone numbers\n",
+    "\n",
+    "Final Dataset\n",
+    "\n",
+    "Clean\n",
+    "No duplicates\n",
+    "Consistent formatting\n",
+    "Correct datatypes"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 26,
+   "id": "d445de18",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df.to_csv(\"applicants_cleaned.csv\",index=False)"
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.13.7"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
