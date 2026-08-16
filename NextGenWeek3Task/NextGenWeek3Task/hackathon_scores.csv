@@ -1,0 +1,67 @@
+intern_id,score,domain
+1,62,Data Science
+3,69,Cloud
+4,61,Cybersecurity
+5,74,Cybersecurity
+7,64,Web
+8,90,Web
+9,84,Web
+10,96,Data Science
+11,96,Web
+13,86,Cybersecurity
+14,78,Cloud
+15,97,Cloud
+17,82,Cloud
+19,80,AI
+20,77,Web
+21,70,AI
+22,91,Cloud
+23,62,AI
+24,76,Web
+25,78,AI
+27,72,AI
+28,84,Data Science
+29,95,Cybersecurity
+31,67,Web
+32,79,Cloud
+33,92,Cybersecurity
+35,81,Cloud
+36,88,Data Science
+37,99,AI
+38,67,Cybersecurity
+40,84,Web
+41,79,AI
+42,73,AI
+43,94,Data Science
+44,75,Web
+45,90,Cloud
+46,90,Data Science
+47,75,Cybersecurity
+48,92,Web
+49,72,Cloud
+52,80,Web
+53,83,AI
+54,86,Data Science
+55,67,Cybersecurity
+56,93,Cybersecurity
+57,86,Web
+58,73,Web
+59,72,Data Science
+60,76,AI
+61,67,Web
+62,97,Data Science
+63,83,Web
+65,74,Cybersecurity
+66,66,Web
+68,85,Web
+69,91,Cybersecurity
+70,81,Data Science
+71,100,Cloud
+72,91,Cybersecurity
+73,72,AI
+74,82,Cloud
+75,89,Web
+76,81,Web
+77,64,AI
+79,65,AI
+80,86,Cloud
